@@ -1,0 +1,4 @@
+CREATE DATABASE order_db;
+CREATE DATABASE container_db;
+CREATE DATABASE route_db;
+CREATE DATABASE catalog_db;
