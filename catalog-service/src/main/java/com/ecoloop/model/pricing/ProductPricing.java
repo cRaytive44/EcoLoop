@@ -1,6 +1,7 @@
 package com.ecoloop.model.pricing;
 
 import jakarta.persistence.Column;
+import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
@@ -9,6 +10,8 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.Currency;
 import java.util.UUID;
+
+import com.ecoloop.model.shared.CurrencyConverter;
 
 @Entity 
 @Table(name = "product_pricing")
@@ -22,6 +25,7 @@ public class ProductPricing {
             nullable = false, precision = 12, scale = 4)
     private BigDecimal pricePerUnit;
 
+    @Convert(converter = CurrencyConverter.class)
     @Column(name = "currency", nullable = false, length = 3)
     private Currency currency;
 

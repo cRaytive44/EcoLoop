@@ -6,6 +6,7 @@ import java.util.stream.Collectors;
 
 import com.ecoloop.dto.error.ApiErrorResponse;
 import com.ecoloop.service.exceptions.ProductNotFoundException;
+import com.ecoloop.service.exceptions.ProductPricingNotFoundException;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolationException;
@@ -127,6 +128,20 @@ public class GlobalExceptionHandler {
             message,
             request.getRequestURI(),
             details
+        );
+    }
+
+    @ExceptionHandler(ProductPricingNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ApiErrorResponse handlePricingNotFound(
+        ProductPricingNotFoundException exception,
+        HttpServletRequest request
+    ) {
+        return buildResponse(
+            HttpStatus.NOT_FOUND,
+            exception.getMessage(),
+            request,
+            Map.of()
         );
     }
 }
