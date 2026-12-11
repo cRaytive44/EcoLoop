@@ -50,3 +50,7 @@ target/
 .DS_Store
 Thumbs.db
 
+scripts/test-catalog.ps1
+scripts/test-container.ps1
+scripts/test-order.ps1
+scripts/test-route.ps1

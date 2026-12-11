@@ -45,5 +45,66 @@ services:
       postgres:
         condition: service_healthy
 
+  container-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: ecoloop-container-service
+    restart: unless-stopped
+
+    ports:
+      - "8082:8080"
+
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/container_db
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  route-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: ecoloop-route-service
+    restart: unless-stopped
+
+    ports:
+      - "8083:8080"
+
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/route_db
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # Catalog Service
+  catalog-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: ecoloop-catalog-service
+    restart: unless-stopped
+
+    ports:
+      - "8084:8080"
+
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/catalog_db
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
 volumes:
   postgres_data:
